@@ -4,7 +4,7 @@ Trạng thái ngày 16/12/2026.
 
 ### Kiểm thử và vận hành
 
-- **Chưa dựng lại từ bản clone sạch bằng phiên bản mã cuối cùng.** Máy tích hợp chạy đủ 22 container và `make up` chạy lại không hỏng, nhưng trên volume đã có sẵn dữ liệu.
+- **Dựng từ bản clone sạch đã kiểm, kèm vài điều kiện.** Ngày 16/12/2026 `make up` từ bản clone `63e310a` với volume mới cho đủ 22 container healthy (6,72 GiB), chạy lại không hỏng và `cp1-core` đạt 0 lỗi (`evidence/clean-clone-make-up.txt`). Điều kiện: `Makefile` gắn cứng tên project `vin-day28` nên phải ghi đè để không dùng chung volume cũ; trên Windows chạy trong WSL cần kéo image Airflow từ phía Windows (thiếu `docker-credential-desktop`); máy RAM thấp từng làm Docker Desktop sập một lần khi dựng đồng thời nhiều image.
 - **Chưa kiểm với bộ câu hỏi ẩn.** Ba lượt 10/10 dùng bộ ca của nhóm với Claude Haiku 4.5. Đổi mô hình có thể đổi hành vi: hai ca từng đạt với mô hình này lại rớt với mô hình kia trước khi sửa hướng dẫn cho agent (mục 4).
 - **Agent có thể cộng nhẩm sai.** Trong trace ca #5 ở mục 7, agent tự tính tổng riêng cho đơn `confirmed` (1.997 triệu) và `paid` (1.031 triệu), cộng lại lệch 90 triệu so với doanh thu đúng 2.938 triệu mà nó cũng nêu. Số lấy trực tiếp từ công cụ thì đúng, nên ca test vẫn đạt. Cách sửa dự kiến: `read_erp` trả sẵn tổng theo trạng thái, hoặc bắt agent tính bằng `run_python`.
 - **Backend embedding `vllm` chưa được chạy thử.** Nhóm dùng và kiểm chứng `tei`, nay là mặc định.

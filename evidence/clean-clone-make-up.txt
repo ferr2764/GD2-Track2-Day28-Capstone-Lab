@@ -1,0 +1,24 @@
+# clean-clone-make-up - 2026-12-16 17:41-17:59 (gio may Anh Tu)
+Muc dich: kiem `make up` tu ban clone sach, volume moi, du 22 container, chay lai khong hong (TEAM.md, o "Anh Tu thu make up").
+
+== Dieu kien
+- Ma nguon: `git clone` tu origin/main, commit 63e310a (Merge pull request #22), thu muc rieng, khong dung lai thu muc lam viec.
+- Volume moi hoan toan: ten project Compose `vin-day28-clean` (Makefile gan cung `-p vin-day28`, nen phai ghi de bien FILES khi chay de khong dung chung volume voi du lieu cu; volume cu duoc giu nguyen).
+- Chay `make up` trong WSL2 (Ubuntu, co make, jq, openssl, curl), docker.exe cua Docker Desktop.
+- Chi copy 2 file rieng cua may: `compose.local.yaml` (build qua mang host) va `.llm.env` (khoa LLM). `make init` tu sinh `.env`; `make models` tu tai mo hinh embedding 384 chieu.
+- May: 15,7 GiB RAM, Docker Desktop duoc cap khoang 10 GiB.
+
+== Ket qua
+- `make up` lan cuoi thoat ma 0 (17:57:40), du 22 container healthy; 3 container chay mot lan (minio-init, seed-data, register-cdc) thoat ma 0.
+- Khoa LiteLLM dang ky: agent-api (3.0 USD), research-agent (0.5), pipeline (0.5), mcp-knowledge (0.5).
+- Chay lai `make up` tren he dang chay (17:59:03): thoat ma 0, van 22 container healthy, khong container nao loi.
+- Tong RAM 22 container: 6.880 MiB (6,72 GiB), khop so do 6,7 GiB tren may tich hop.
+- `scripts/verify.sh cp1-core` tren ban sach: 0 loi (Qdrant 401/200, LiteLLM, alias llm va embed, vector 384 chieu, spend ghi nhan, max_budget=3.0, 314 dong litellm_*).
+
+== Su co gap khi chay (khong phai loi ma, can biet khi tai hien)
+1. Lan chay dau dung o buoc keo image Airflow vi docker trong WSL khong tim thay `docker-credential-desktop`; keo image tu phia Windows roi chay lai.
+2. Docker Desktop sap mot lan (17:49) khi may thieu RAM luc dung nhieu image cung luc; khoi dong lai Docker Desktop, container va volume con nguyen, `make up` chay lai la xong.
+3. Tren may nay build image can `compose.local.yaml` (build.network: host); repo khong chua file nay.
+
+== Chua lam
+- Khong chay `make test` tren ban sach (da co 3 luot 10/10 lien tiep tren `main` o evidence/cp7-make-test-*.txt).
