@@ -14,7 +14,7 @@ Có 4 recording rule (`day28:chats:total_1h`, `day28:chat_availability:ratio_1h`
 ### Cảnh báo đã thử kích hoạt (2026-12-15)
 - **Tắt `sandbox-runner`** (`docker stop`): sau ~100 giây `ScrapeDown{job="sandbox-runner"}` chuyển `firing`; bật lại thì scrape hồi phục. Cùng lúc `ScrapeDown` đang `firing` đúng cho các target chưa chạy (`agent-api`, `mcp-actions`, `mcp-data`, `pipeline`), và `PipelineStalled` firing vì chưa có `pipeline`.
 - Lúc nhàn rỗi `ChatAvailabilityLow` và `ChatLatencyP95High` **không** báo (kiểm bởi `scripts/verify/cp6-observability.sh`).
-- **Tắt/bật `pipeline`** (kịch bản chuẩn của TEAM.md, 2026-12-16): tắt lúc 23:58:40, `ScrapeDown{job="pipeline"}` chuyển `firing` sau ~78 giây; bật lại lúc 00:00:02, cảnh báo tự tắt sau ~22 giây. Hai cảnh báo còn lại trong lúc thử là đúng thực tế: `ScrapeDown{job="mcp-data"}` (chưa có `mcp-data`) và `PipelineStalled` (không có lần chạy `bronze` CRM nào trong 15 phút vì chưa có Airflow chạy luồng CRM).
+- **Tắt/bật `pipeline`** (kịch bản chuẩn của TEAM.md, đêm 15 rạng sáng 16/12/2026): tắt lúc 23:58:40, `ScrapeDown{job="pipeline"}` chuyển `firing` sau ~78 giây; bật lại lúc 00:00:02, cảnh báo tự tắt sau ~22 giây. Hai cảnh báo còn lại trong lúc thử là đúng thực tế: `ScrapeDown{job="mcp-data"}` (chưa có `mcp-data`) và `PipelineStalled` (không có lần chạy `bronze` CRM nào trong 15 phút vì chưa có Airflow chạy luồng CRM).
 - **Quan sát thật (2026-12-16):** ngay sau các lượt chạy lỗi (credit LLM hết, bước `bronze` lỗi khi chưa có CDC), `PipelineErrors` và `ChatAvailabilityLow` chuyển `firing` **đúng**: tỷ lệ chat thành công 1 giờ đo được 93,2% (< 99%) và có 5 lỗi pipeline trong 10 phút. Hai cảnh báo này chỉ tắt khi lỗi trôi ra khỏi cửa sổ, nên tiêu chí "không báo sai khi nhàn rỗi" chỉ kiểm sau khi hệ thống yên ổn đủ lâu.
 - **Trên máy tích hợp (2026-12-16):** `ChatAvailabilityLow` cũng bật đúng sau khi `agent-api` hết ngân sách LiteLLM lúc 14:55 (tỷ lệ thành công trong 1 giờ còn 82%), rồi tự tắt lúc 15:46 khi các lỗi đã qua mốc 1 giờ.
 
@@ -28,7 +28,7 @@ Có 4 recording rule (`day28:chats:total_1h`, `day28:chat_availability:ratio_1h`
 ![Dashboard Grafana trên máy tích hợp, 16/12/2026](../images/grafana-dashboard.png)
 
 ### Trace (Langfuse 3.226.0)
-- `agent-api` (Hoàng, module `tracing.py`) tạo một trace `agent-chat` mỗi lượt chat, có `user_id` và `session_id = <user>:<thread>`, kèm span `chat` và `tool:<tên công cụ>`. Kiểm chứng: lượt chat thử có `sessionId = viewer:trace-check-...`; `cp6-observability` đếm **10 trace** có `sessionId` đúng dạng và **9 tên span khác nhau** theo công cụ.
+- `agent-api` (Hoàng, module `tracing.py`) tạo một trace `agent-chat` mỗi lượt chat, có `user_id` và `session_id = <user>:<thread>`, kèm span `chat` và `tool:<tên công cụ>`. Kiểm chứng: lượt chat thử có `sessionId = viewer:trace-check-...`; `cp6-observability` đếm được 9 đến 11 trace có `sessionId` đúng dạng và **11 tên span khác nhau** theo công cụ (bảng cuối mục).
 - LiteLLM vẫn gửi trace `litellm-acompletion` riêng cho từng lần gọi `llm` (độ trễ, chi phí, token). Hai loại trace chưa được nối với nhau bằng `traceparent`.
 - Bộ test chung (`tests/runner`) có thêm hai kiểm tra: mỗi lượt chat đều có trace `agent-chat`, và log `agent-api` không lộ bí mật; cả hai đạt.
 
