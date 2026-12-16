@@ -50,7 +50,7 @@ Mật khẩu và khóa nằm trong `.env` (sinh bởi `make init`, đã `.gitign
 
 Mỗi MCP server tự kiểm JWT bằng `libs/authz`; `mcp-knowledge` lọc quyền **ngay trong truy vấn Qdrant**.
 
-## Hệ thống cần dựng (22 container, ~9 GiB RAM đo thực tế)
+## Hệ thống cần dựng (22 container, ≈ 6,7 GiB RAM đo thực tế)
 
 ```
 Postgres(CRM,ERP) --Debezium--> Kafka --> Bronze -> Silver -> [contract] -> Gold -> publish   (Delta trên MinIO, Airflow điều phối)

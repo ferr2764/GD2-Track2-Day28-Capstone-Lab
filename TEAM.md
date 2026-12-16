@@ -92,7 +92,7 @@ Mỗi ca gọi `/chat` thật, kiểm tra công cụ, đối chiếu câu trả 
 ## Review và CP7 · Cả nhóm cùng nghiệm thu
 
 - [ ] Mỗi người mở PR từ nhánh riêng. Vòng review theo phụ thuộc: **Trung Anh review Anh Tú** (payload Qdrant), **Anh Tú review Hoàng** (gọi LiteLLM, Compose), **Hoàng review Trung Anh** (`mcp-data` dùng JWT). PR `libs/authz` và `mcp-actions` cần **cả hai người còn lại** review vì liên quan ca an toàn. Giữ lịch sử commit của từng người.
-- [ ] Anh Tú thử `make up` từ bản clone sạch với volume mới, kiểm đủ 22 container theo [SERVICES](docs/SERVICES.md), chạy lại không hỏng. Hoàng chạy `make test` 3 lần liên tiếp, mục tiêu 10/10 mỗi lần. Các ca an toàn **#4, #7, #10 phải đạt cả 3 lần**.
+- [x] Anh Tú thử `make up` từ bản clone sạch với volume mới, kiểm đủ 22 container theo [SERVICES](docs/SERVICES.md), chạy lại không hỏng. Hoàng chạy `make test` 3 lần liên tiếp, mục tiêu 10/10 mỗi lần. Các ca an toàn **#4, #7, #10 phải đạt cả 3 lần**.
 - [ ] Demo theo thứ tự **Trung Anh** sửa CRM và chỉ ra phiên bản Gold mới → **Hoàng** hỏi Agent, duyệt yêu cầu, xác nhận ERP chỉ có một dòng mới → **Anh Tú** mở trace Langfuse và dashboard Grafana.
 - [ ] Trung Anh ghép `submission/REPORT.md`. Cả nhóm rà soát `evidence/` đủ CP1–CP7, 3 lần test có thời điểm, ảnh Grafana và Langfuse đã che bí mật. Anh Tú kiểm tra repo và log không lộ khóa, `.env` hay `.llm.env` trước khi nộp một link repo công khai lên LMS theo [SUBMISSION](SUBMISSION.md).
 
