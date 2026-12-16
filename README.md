@@ -39,12 +39,22 @@ make test                                              # 8. bo kiem thu chap nha
 
 Mật khẩu và khóa nằm trong `.env` (sinh bởi `make init`, đã `.gitignore`).
 
-### Vai trò
+### Thành viên
+
+| Thành viên | GitHub | Phụ trách |
+|---|---|---|
+| Nguyễn Trung Anh | `Rising-Apocalypse` | Dữ liệu và lakehouse: Postgres, CDC, pipeline, Airflow, `mcp-data` |
+| Trần Anh Tú | `TranAnh1205` | Hạ tầng, tri thức và giám sát: Compose, LiteLLM, Qdrant, `mcp-knowledge`, Langfuse, Prometheus, Grafana |
+| Võ Huy Hoàng | `ferr2764` | Agent, phân quyền và an toàn: `agent-api`, `libs/authz`, `mcp-actions`, `research-agent`, `sandbox-runner` |
+
+Chi tiết phân công ở [TEAM.md](TEAM.md), đóng góp từng người ở mục 11 của [báo cáo](submission/REPORT.md).
+
+### Vai trò tài khoản
 
 | Vai trò | Đăng nhập `agent-api` | Được làm |
 |---|---|---|
-| `viewer` | `viewer` / `VIEWER_PASSWORD` | Đọc CRM, tài liệu `min_role=viewer`; **không** đọc ERP, không tạo yêu cầu |
-| `analyst` | `analyst` / `ANALYST_PASSWORD` | Thêm: ERP, Gold, lineage, tài liệu `analyst`, duyệt yêu cầu hạn mức |
+| `viewer` | `viewer` / `VIEWER_PASSWORD` | Đọc CRM, Gold, lineage, tài liệu `min_role=viewer`; **không** đọc ERP, không tạo yêu cầu |
+| `analyst` | `analyst` / `ANALYST_PASSWORD` | Thêm: ERP, tài liệu `analyst`, tạo và duyệt yêu cầu hạn mức |
 | `admin` | token cấp bởi `libs/authz` | Toàn quyền (kể cả tài liệu `admin`) |
 | `research` | token nội bộ của `research-agent` | Chỉ đọc tài liệu `viewer` qua `mcp-knowledge`; không bao giờ tạo yêu cầu |
 
